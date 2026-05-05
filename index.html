@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Modo Abuelo</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #111;
+  color: white;
+  text-align: center;
+}
+
+.card {
+  background: #222;
+  padding: 20px;
+  margin: 20px auto;
+  width: 300px;
+  border-radius: 10px;
+}
+
+button {
+  padding: 10px;
+  margin: 5px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🧓 Modo Abuelo: Supervivencia</h1>
+
+<div class="card">
+  <p id="stats"></p>
+  <p id="event"></p>
+
+  <button onclick="choice(1)">☕ Café</button>
+  <button onclick="choice(2)">😴 Siesta</button>
+  <button onclick="choice(3)">📺 Quejarse del sistema</button>
+</div>
+
+<script>
+
+let energy = 5;
+let patience = 5;
+let caffeine = 5;
+
+const events = [
+  "Te han pedido actualizar una app",
+  "Hay ruido en la calle",
+  "Alguien habla demasiado rápido",
+  "El WiFi va lento",
+  "Es lunes otra vez"
+];
+
+function updateStats(){
+  document.getElementById("stats").innerText =
+  `⚡ Energía: ${energy} | 😐 Paciencia: ${patience} | ☕ Café: ${caffeine}`;
+
+  if(energy <= 0 || patience <= 0){
+    document.getElementById("event").innerText =
+    "💀 Has colapsado en modo leyenda abuelo";
+  }
+}
+
+function newEvent(){
+  document.getElementById("event").innerText =
+  events[Math.floor(Math.random()*events.length)];
+}
+
+function choice(n){
+
+  if(energy <= 0 || patience <= 0) return;
+
+  if(n === 1){
+    caffeine++;
+    energy--;
+  }
+
+  if(n === 2){
+    energy += 2;
+    patience--;
+  }
+
+  if(n === 3){
+    patience += 1;
+    energy--;
+  }
+
+  newEvent();
+  updateStats();
+}
+
+updateStats();
+newEvent();
+
+</script>
+
+</body>
+</html>
